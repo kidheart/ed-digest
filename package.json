@@ -1,0 +1,103 @@
+{
+  "name": "ed-digest",
+  "productName": "Ed Digest",
+  "version": "0.6.0",
+  "description": "自动抓取并总结 Ed 论坛帖子的桌面应用",
+  "author": "Han <masonhan@agent.qq.com>",
+  "license": "MIT",
+  "main": "main.js",
+  "bin": {
+    "ed-digest-mcp": "mcp-server.js"
+  },
+  "scripts": {
+    "start": "electron .",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "test": "node --test test/providers.test.js test/summarizer.test.js test/digest.test.js test/edClient.test.js test/search.test.js test/store.test.js test/logger.test.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win --publish never && node scripts/stamp-release.js",
+    "dist:mac": "electron-builder --mac --publish never && node scripts/stamp-release.js",
+    "release:win": "electron-builder --win --publish never && node scripts/stamp-release.js",
+    "release:stamp": "node scripts/stamp-release.js",
+    "release:tauri": "tauri build && node scripts/stamp-release.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.4",
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.eddigest.app",
+    "productName": "Ed Digest",
+    "asar": true,
+    "compression": "maximum",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release/${version}"
+    },
+    "files": [
+      "package.json",
+      "main.js",
+      "preload.js",
+      "mcp-server.js",
+      "src/**/*",
+      "renderer/**/*"
+    ],
+    "asarUnpack": [
+      "mcp-server.js"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Ed Digest",
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.11.1",
+    "electron-updater": "^6.8.9"
+  }
+}

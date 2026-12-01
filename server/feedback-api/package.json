@@ -1,0 +1,13 @@
+{
+  "name": "ed-digest-feedback-api",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Receives one-click diagnostic uploads from Ed Digest",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

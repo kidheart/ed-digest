@@ -1,0 +1,5 @@
+{
+  "edRegion": "au",
+  "model": "claude-sonnet-5",
+  "times": ["08:00", "20:00"]
+}
